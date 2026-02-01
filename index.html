@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baladiya AI - Qatar Municipal Plan Validator</title>
+
+    <!-- Import Map: Using strict pinning with external to force a single React instance -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@19.0.0",
+        "react/": "https://esm.sh/react@19.0.0/",
+        "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+        "react-dom": "https://esm.sh/react-dom@19.0.0",
+        "react-dom/": "https://esm.sh/react-dom@19.0.0/",
+        "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+        "react-redux": "https://esm.sh/react-redux@9.2.0?external=react,react-dom",
+        "@reduxjs/toolkit": "https://esm.sh/@reduxjs/toolkit@2.5.1?external=react,react-dom",
+        "recharts": "https://esm.sh/recharts@2.15.0?external=react,react-dom",
+        "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+        "@mui/material": "https://esm.sh/@mui/material@6.4.3?external=react,react-dom,@emotion/react,@emotion/styled",
+        "@mui/material/": "https://esm.sh/@mui/material@6.4.3/",
+        "@mui/icons-material/": "https://esm.sh/@mui/icons-material@6.4.3?external=react,react-dom,@mui/material",
+        "@emotion/react": "https://esm.sh/@emotion/react@11.14.0?external=react,react-dom",
+        "@emotion/styled": "https://esm.sh/@emotion/styled@11.14.0?external=react,react-dom"
+      }
+    }
+    </script>
+
+    <!-- Global Safety Polyfills -->
+    <script>
+      window.process = {
+        env: {
+          NODE_ENV: 'development',
+          API_KEY: ''
+        }
+      };
+      window.global = window;
+    </script>
+    
+    <!-- LOCAL OFFLINE ASSETS -->
+    <script src="./lib/tailwind.js"></script>
+    <link rel="stylesheet" href="./lib/fontawesome/css/all.min.css">
+    
+    <!-- FALLBACK TO ONLINE CDN IF LOCAL NOT FOUND -->
+    <script>
+      if (typeof tailwind === 'undefined') {
+        const script = document.createElement('script');
+        script.src = "https://cdn.tailwindcss.com";
+        document.head.appendChild(script);
+      }
+    </script>
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            qatar: {
+                                maroon: '#8D1B3D',
+                                dark: '#5D1229',
+                                gold: '#C5A059',
+                                sand: '#F5F2ED'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Cairo', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #F5F2ED;
+        }
+        .qatar-gradient {
+            background: linear-gradient(135deg, #8D1B3D 0%, #5D1229 100%);
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scan-line {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #C5A059, transparent);
+            position: absolute;
+            width: 100%;
+            animation: scan 2.5s infinite linear;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>

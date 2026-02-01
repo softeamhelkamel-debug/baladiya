@@ -1,0 +1,7 @@
+{
+  "name": "Baladiya AI - Qatar Municipal Plan Validator",
+  "description": "Official Qatar Municipality platform for automated construction plan validation against QCS (Qatar Construction Specifications) and QCD (Qatar Civil Defense) norms.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
